@@ -59,8 +59,8 @@
         padding: 26px 2px 0;
       }
       .profile {
-        width: 70px;
-        height: 70px;
+        width: clamp(88px, 6vw, 140px);
+        height: clamp(88px, 6vw, 140px);
         border-radius: 50%;
         object-fit: cover;
       }
@@ -122,12 +122,12 @@
       @media (max-width: 420px) {
         .page { width: calc(100% - 32px); }
         .intro, .interests { grid-template-columns: .7fr 1.5fr; gap: .8rem; }
-        .profile { width: 58px; height: 58px; }
+        .profile { width: 88px; height: 88px; }
       }
       @media (max-width: 360px) {
         .header { grid-template-columns: 1fr; gap: .8rem; }
         .intro, .interests { grid-template-columns: 1fr; gap: .8rem; }
-        .profile { width: 64px; height: 64px; }
+        .profile { width: 88px; height: 88px; }
         .copy, .interests-copy { font-size: .8rem; }
       }
     </style>
@@ -153,7 +153,7 @@
         </div>
       </section>
 
-      <img class="interest-image" src="assets/roberto-interests.webp" alt="Collage representing Roberto Hernandez's interests and hobbies" />
+      <img class="interest-image" src="assets/Who IAM-01.png" alt="Collage representing Roberto Hernandez's interests and hobbies" />
 
       <section class="interests">
         <h2>Interests and<br />Hobbies</h2>
