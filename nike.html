@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nike Running — Commercial Film Director case study by Roberto Hernandez." />
+    <title>Nike Running — Commercial Film Director</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      html, body { background: #ff410d; }
+      body {
+        margin: 0;
+        font-weight: 400;
+        color: #fff;
+        font-family: Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .case-study {
+        width: 80%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 2.45vw 0 6vw;
+      }
+      .top-rule, .section-rule {
+        height: 4px;
+        width: 100%;
+        background: #fff;
+      }
+      .masthead {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        align-items: start;
+        gap: 3rem;
+        padding: 3.5rem .25rem 4.1rem;
+      }
+      .brand {
+        margin: 0;
+        font-size: clamp(3rem, 6.3vw, 5.8rem);
+        line-height: .88;
+        letter-spacing: -.095em;
+        font-weight: 700;
+      }
+      .meta {
+        margin: .3rem 0 0;
+        font-size: clamp(1.2rem, 2.7vw, 2.3rem);
+        line-height: 1.05;
+        letter-spacing: -.055em;
+      }
+      .hero {
+        display: block;
+        width: 98.2%;
+        height: auto;
+        margin: 0 auto;
+        aspect-ratio: 964 / 543;
+        object-fit: cover;
+      }
+      .concept {
+        display: grid;
+        grid-template-columns: .72fr 1.45fr;
+        gap: 4.2rem;
+        border-top: 4px solid #fff;
+        margin-top: 5.2rem;
+        padding: 2.2rem .55rem 0;
+      }
+      .concept h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 4.1rem);
+        line-height: .9;
+        letter-spacing: -.08em;
+      }
+      .concept p {
+        margin: 0;
+        max-width: 650px;
+        font-size: clamp(.9rem, 1.9vw, 1.65rem);
+        line-height: 1.3;
+        letter-spacing: -.045em;
+      }
+      .back {
+        display: inline-block;
+        margin: 3rem .55rem 0;
+        color: rgba(255,255,255,.85);
+        font-size: .85rem;
+        text-decoration: none;
+      }
+      .back:hover { color: #fff; }
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem .9rem;
+        margin: 1rem .55rem 0;
+        color: #fff;
+        font-size: .68rem;
+        font-family: Inter, Arial, sans-serif;
+        font-weight: 400;
+      }
+      .site-nav a,
+      .site-nav a:hover { color: #fff; text-decoration: none; }
+      @media (max-width: 700px) {
+        .case-study { width: 88%; padding-top: 18px; padding-bottom: 42px; }
+        .top-rule, .section-rule { height: 2px; }
+        .masthead {
+          grid-template-columns: 1.35fr 1fr;
+          gap: 1rem;
+          padding: 28px 2px 32px;
+        }
+        .brand { font-size: clamp(2rem, 10vw, 3.8rem); }
+        .meta { font-size: clamp(.9rem, 4.5vw, 1.45rem); }
+        .hero { width: 98%; }
+        .concept {
+          grid-template-columns: .72fr 1.45fr;
+          gap: 1.2rem;
+          margin-top: 32px;
+          padding: 16px 2px 0;
+          border-top-width: 2px;
+        }
+        .concept h2 { font-size: clamp(1.4rem, 7vw, 2.8rem); }
+        .concept p { font-size: clamp(.8rem, 3.3vw, 1rem); line-height: 1.3; }
+        .back { margin: 26px 2px 0; }
+      }
+      @media (max-width: 430px) {
+        .masthead { grid-template-columns: 1.25fr 1fr; }
+        .meta { font-size: .82rem; }
+      }
+      @media (max-width: 360px) {
+        .case-study { width: calc(100% - 32px); }
+        .masthead { grid-template-columns: 1fr; gap: 1rem; }
+        .meta { font-size: 1rem; }
+        .concept { grid-template-columns: 1fr; gap: .8rem; }
+        .concept p { font-size: .85rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="case-study">
+      <div class="top-rule"></div>
+      <header class="masthead">
+        <h1 class="brand">Nike Running</h1>
+        <p class="meta">Commercial<br />Film Director</p>
+      </header>
+
+      <img class="hero" src="assets/nike-running-film.webp" alt="Nike Running film still featuring a marathon runner" />
+
+      <section class="concept">
+        <h2>Timeless</h2>
+        <p>The concept centers on his ability to push boundaries with calm consistency—turning every stride into a statement of what human potential can be. Through bold, cinematic visuals and motivational storytelling, the ad captures Kipchoge’s enduring legacy while inviting viewers to chase their own greatness with the same unwavering focus. It aligns with Nike’s core message of empowerment and athletic excellence, but adds my own perspective by emphasizing the quiet, internal resilience that fuels extraordinary achievements.</p>
+      </section>
+
+      <a class="back" href="index.html">← Back to selected work</a>
+      <nav class="site-nav" aria-label="Portfolio pages">
+        <a href="nothing.html">Nothing®</a><a href="shokz.html">Shokz</a><a href="nike.html">Nike</a><a href="shade-rayz.html">Shade Rayz</a><a href="about.html">About</a>
+      </nav>
+    </main>
+  </body>
+</html>

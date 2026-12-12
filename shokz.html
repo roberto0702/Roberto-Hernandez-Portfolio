@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Shokz — Creative Campaign case study by Roberto Hernandez." />
+    <title>Shokz — Creative Campaign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      html, body { background: #f19a2d; }
+      body {
+        margin: 0;
+        font-weight: 400;
+        color: #fff;
+        font-family: Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .case-study {
+        width: 46%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 2.05vw 0 5.5vw;
+      }
+      .top-rule, .copy-rule {
+        width: 100%;
+        height: 3px;
+        background: #fff;
+      }
+      .masthead {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 1.55rem .35rem 2rem;
+        gap: 1rem;
+      }
+      .brand {
+        margin: 0;
+        font-size: clamp(1.6rem, 4.2vw, 3rem);
+        line-height: .9;
+        letter-spacing: -.08em;
+        font-weight: 700;
+      }
+      .meta {
+        margin: .1rem 0 0;
+        color: rgba(255,255,255,.88);
+        font-size: clamp(.55rem, 1.2vw, .92rem);
+        line-height: 1.25;
+        text-align: left;
+      }
+      .campaign-image {
+        display: block;
+        width: 90%;
+        height: auto;
+        margin: 0 auto;
+        aspect-ratio: 236 / 237;
+        object-fit: cover;
+      }
+      .overview {
+        display: grid;
+        grid-template-columns: 1fr 1.55fr;
+        gap: 1.5rem;
+        padding: 1.35rem 0 2.3rem;
+        border-top: 2px solid #fff;
+        margin-top: 1.45rem;
+      }
+      .overview h2 {
+        margin: 0;
+        font-size: clamp(.95rem, 2.4vw, 1.6rem);
+        line-height: 1.12;
+        letter-spacing: -.06em;
+      }
+      .overview p, .closing-copy {
+        margin: 0;
+        color: rgba(255,255,255,.9);
+        font-size: clamp(.8rem, 1.05vw, 1.05rem);
+        line-height: 1.35;
+      }
+      .closing-copy {
+        width: 76%;
+        margin: 1.15rem auto 0;
+        padding-top: 1rem;
+        border-top: 2px solid #fff;
+      }
+      .follow-up-image {
+        display: block;
+        width: 90%;
+        height: auto;
+        margin: 2.1rem auto 0;
+      }
+      .follow-up-wide { aspect-ratio: 239 / 136; object-fit: cover; }
+      .follow-up-copy {
+        width: 76%;
+        margin: 1rem auto 0;
+        color: rgba(255,255,255,.9);
+        font-size: clamp(.8rem, 1.05vw, 1.05rem);
+        line-height: 1.35;
+      }
+      .follow-up-portrait {
+        width: 44%;
+        margin-top: 2.1rem;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 2.2rem;
+        color: rgba(255,255,255,.82);
+        font-size: .75rem;
+        text-decoration: none;
+      }
+      .back:hover { color: #fff; }
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem .9rem;
+        margin-top: 1.3rem;
+        color: #fff;
+        font-size: .68rem;
+        font-family: Inter, Arial, sans-serif;
+        font-weight: 400;
+      }
+      .site-nav a,
+      .site-nav a:hover { color: #fff; text-decoration: none; }
+      @media (max-width: 600px) {
+        .case-study { width: 46%; padding-top: 14px; padding-bottom: 40px; }
+        .top-rule, .copy-rule { height: 2px; }
+        .masthead { padding: 15px 2px 22px; gap: 10px; }
+        .overview { gap: 1rem; padding-top: 12px; padding-bottom: 28px; margin-top: 12px; }
+        .overview p, .closing-copy { font-size: clamp(.78rem, 2.4vw, .95rem); line-height: 1.35; }
+        .closing-copy { width: 76%; padding-top: 10px; margin-top: 12px; }
+        .follow-up-image { margin-top: 19px; }
+        .follow-up-copy { width: 76%; font-size: clamp(.78rem, 2.4vw, .95rem); line-height: 1.35; margin-top: 10px; }
+        .follow-up-portrait { width: 44%; margin-top: 19px; }
+        .back { margin-top: 20px; }
+      }
+      @media (max-width: 420px) {
+        .case-study { width: calc(100% - 32px); }
+        .masthead { gap: .7rem; }
+        .overview { grid-template-columns: 1fr; gap: .7rem; }
+        .overview p, .closing-copy, .follow-up-copy { font-size: .8rem; }
+        .closing-copy, .follow-up-copy { width: 86%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="case-study">
+      <div class="top-rule"></div>
+      <header class="masthead">
+        <h1 class="brand">Shokz</h1>
+        <p class="meta">Creative Campaign<br />2026 Applied Arts Awards</p>
+      </header>
+
+      <img class="campaign-image" src="assets/shokz-campaign-01.webp" alt="Shokz campaign featuring a runner listening to music among flowers" />
+
+      <section class="overview">
+        <h2>Hear everything.<br />Miss nothing.</h2>
+        <p>As part of the 2026 Applied Arts Awards, Shokz challenged participants with developing an integrated marketing campaign designed to engage a modern audience. The challenge was to craft a cohesive strategy that highlights the brand’s distinctive advantage: open-ear listening that keeps people connected to their surroundings while staying true to the brand’s identity and tone of voice.</p>
+      </section>
+
+      <img class="campaign-image" src="assets/shokz-campaign-02.webp" alt="Shokz campaign featuring a cyclist wearing open-ear headphones" />
+
+      <p class="closing-copy">My goal is to incorporate the brand’s identity while highlighting what Shokz headphones excel in: a continuous reminder I wanted to create a campaign that appeals to everyday users who love listening to music while still staying connected to what’s around them.</p>
+
+      <img class="follow-up-image" src="assets/shokz-campaign-03.webp" alt="Shokz campaign featuring a hiker wearing headphones outdoors" />
+
+      <img class="follow-up-image follow-up-wide" src="assets/shokz-campaign-04.webp" alt="Shokz campaign displayed on a transit billboard" />
+
+      <p class="follow-up-copy">My strategy was to position the brand’s distinct advantage and create a campaign that feels authentic to the people who use it. Whether you’re a music enthusiast, athlete, or everyday listener, the campaign highlights how Shokz lets you stay connected to your surroundings without missing the moment. The campaign highlights a more natural listening experience while still allowing users to stay aware, comfortable, and aware throughout their day.</p>
+
+      <img class="follow-up-image follow-up-portrait" src="assets/shokz-campaign-05.webp" alt="Portrait-style Shokz campaign visual" />
+
+      <a class="back" href="index.html">← Back to selected work</a>
+      <nav class="site-nav" aria-label="Portfolio pages">
+        <a href="nothing.html">Nothing®</a><a href="shokz.html">Shokz</a><a href="nike.html">Nike</a><a href="shade-rayz.html">Shade Rayz</a><a href="about.html">About</a>
+      </nav>
+    </main>
+  </body>
+</html>

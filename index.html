@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Roberto Hernandez — Creative Specialist portfolio." />
+    <title>Roberto Hernandez — Creative Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f2f2f0;
+        --ink: #070707;
+        --muted: #777775;
+        --gutter: clamp(24px, 9.8vw, 188px);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      .hero {
+        min-height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px var(--gutter) 42px;
+        overflow: hidden;
+      }
+
+      .hero-inner { display: inline-block; }
+      h1 {
+        margin: 0;
+        font-size: clamp(3.8rem, 8.2vw, 9.4rem);
+        line-height: .86;
+        letter-spacing: -.085em;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .name-last { position: relative; display: inline-block; }
+      .eyebrow {
+        position: absolute;
+        top: clamp(-8px, -.5vw, -2px);
+        right: 30%;
+        color: var(--muted);
+        font-size: clamp(.9rem, 1.7vw, 2rem);
+        letter-spacing: -.045em;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .work-list { display: block; }
+      .project {
+        min-height: 238px;
+        display: grid;
+        grid-template-columns: 1.05fr .8fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 3rem var(--gutter);
+        color: #f7f7f7;
+        transition: min-height .35s ease, filter .25s ease;
+      }
+      .project:hover { min-height: 270px; filter: brightness(1.08); }
+      .project h2 {
+        margin: 0;
+        font-size: clamp(3.4rem, 6.2vw, 7.4rem);
+        line-height: .9;
+        letter-spacing: -.085em;
+        font-weight: 800;
+      }
+      .project p {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.15vw, 2.45rem);
+        line-height: 1;
+        letter-spacing: -.055em;
+        font-weight: 400;
+      }
+      .nothing { background: #050505; }
+      .shokz { background: #e98208; }
+      .nike { background: #ed0808; }
+      .shade { background: #1597e6; }
+
+      .about {
+        min-height: 250px;
+        display: grid;
+        grid-template-columns: 1.05fr .8fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 3rem var(--gutter);
+      }
+      .about h2 {
+        margin: 0;
+        font-size: clamp(3.4rem, 6.2vw, 7.4rem);
+        line-height: .9;
+        letter-spacing: -.085em;
+        font-weight: 800;
+      }
+      .about h2 a { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; }
+      .about a {
+        color: var(--muted);
+        font-size: clamp(1rem, 1.55vw, 1.7rem);
+        letter-spacing: -.04em;
+        transition: color .2s ease;
+      }
+      .about a:hover { color: var(--ink); }
+
+      @media (max-width: 700px) {
+        :root { --gutter: 22px; }
+        .hero { min-height: 180px; padding: 42px 22px 34px; justify-content: flex-start; }
+        h1 { font-size: clamp(3.3rem, 15vw, 6rem); letter-spacing: -.09em; }
+        .eyebrow { right: 22%; top: -6px; font-size: .92rem; }
+        .project, .about {
+          min-height: 190px;
+          grid-template-columns: 1fr .62fr;
+          gap: 1rem;
+          padding: 2rem 22px;
+        }
+        .project:hover { min-height: 190px; }
+        .project h2, .about h2 { font-size: clamp(2.7rem, 13vw, 5rem); }
+        .project p { font-size: clamp(1rem, 4.8vw, 1.45rem); }
+        .about { min-height: 200px; }
+        .about a { font-size: .95rem; overflow-wrap: anywhere; }
+      }
+
+      @media (max-width: 420px) {
+        .project, .about { grid-template-columns: 1fr; align-content: center; gap: .8rem; }
+        .project p { font-size: 1.15rem; }
+        .about a { font-size: 1rem; }
+      }
+      @media (max-width: 360px) {
+        .hero { padding-left: 16px; padding-right: 16px; }
+        .hero-inner { max-width: 100%; }
+        h1 { white-space: normal; font-size: clamp(2.7rem, 15vw, 4.5rem); }
+        .eyebrow { right: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <h1>Roberto <span class="name-last"><span class="eyebrow">creative specialist</span>Hernandez</span></h1>
+      </div>
+    </header>
+
+    <main class="work-list" aria-label="Selected work">
+      <a class="project nothing" href="nothing.html">
+        <h2>Nothing®</h2>
+        <p>Design Lead</p>
+      </a>
+      <a class="project shokz" href="shokz.html">
+        <h2>Shokz</h2>
+        <p>Design Lead</p>
+      </a>
+      <a class="project nike" href="nike.html">
+        <h2>Nike</h2>
+        <p>Director</p>
+      </a>
+      <a class="project shade" href="shade-rayz.html">
+        <h2>Shade Rayz</h2>
+        <p>Art Direction</p>
+      </a>
+    </main>
+
+    <footer class="about" id="about">
+      <h2><a href="about.html">About</a></h2>
+      <a href="mailto:robertodapango@gmail.com">robertodapango@gmail.com</a>
+    </footer>
+  </body>
+</html>
