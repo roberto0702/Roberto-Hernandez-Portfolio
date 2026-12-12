@@ -33,7 +33,7 @@
       .masthead {
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
+        align-items: baseline;
         gap: 2rem;
         padding: 1.55rem .35rem 2.45rem;
       }
@@ -46,6 +46,7 @@
       }
       .meta {
         margin: .15rem 0 0;
+        margin-right: 14%;
         font-size: clamp(.9rem, 1.8vw, 1.6rem);
         line-height: 1;
         letter-spacing: -.055em;
@@ -74,12 +75,16 @@
         width: 100%;
         height: auto;
       }
+      .campaign-image + .campaign-image { margin-top: 1.6rem; }
       .poster-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 9.5%;
+        column-gap: 9.5%;
+        row-gap: 1.6rem;
+        align-items: start;
         margin-top: 1.6rem;
       }
+      .poster-grid .campaign-image + .campaign-image { margin-top: 0; }
       .benefits { margin-top: 1.7rem; }
       .back {
         display: inline-block;
@@ -106,12 +111,13 @@
         .top-rule { height: 2px; }
         .masthead { padding: 15px 2px 26px; gap: 1rem; }
         .brand { font-size: clamp(1.65rem, 8vw, 3rem); }
-        .meta { font-size: clamp(.7rem, 3.4vw, 1.1rem); }
+        .meta { margin-right: 8%; font-size: clamp(.7rem, 3.4vw, 1.1rem); }
         .intro { gap: 1rem; padding: 0 2px 30px; }
         .intro h2 { font-size: clamp(1rem, 5vw, 1.7rem); }
         .intro-copy { font-size: clamp(.78rem, 2.4vw, .95rem); line-height: 1.35; }
         .intro-copy p { margin-bottom: .7rem; }
-        .poster-grid { gap: 9.5%; margin-top: 13px; }
+        .campaign-image + .campaign-image { margin-top: 13px; }
+        .poster-grid { column-gap: 9.5%; row-gap: 13px; margin-top: 13px; }
         .benefits { margin-top: 14px; }
         .back { margin-top: 20px; }
       }
@@ -144,7 +150,7 @@
 
       <div class="poster-grid">
         <img class="campaign-image" src="assets/SHADE RAYZ  BANNER-07.png" alt="Shade Rayz luxe sunscreen poster design" />
-        <img class="campaign-image" src="assets//SHADE RAYZ  BANNER-08.png" alt="Shade Rayz luxe sunscreen poster variation" />
+        <img class="campaign-image" src="assets/SHADE RAYZ  BANNER-08.png" alt="Shade Rayz luxe sunscreen poster variation" />
       </div>
 
       <img class="campaign-image benefits" src="assets/Shade Rayz-work-01.png" alt="Shade Rayz sunscreen benefits icons" />
@@ -153,6 +159,10 @@
       <nav class="site-nav" aria-label="Portfolio pages">
         <a href="nothing.html">Nothing®</a><a href="shokz.html">Shokz</a><a href="nike.html">Nike</a><a href="shade-rayz.html">Shade Rayz</a><a href="about.html">About</a>
       </nav>
+    </main>
+  </body>
+</html>
+
     </main>
   </body>
 </html>
