@@ -20,6 +20,7 @@
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
+        font-weight: 400;
         background: var(--paper);
         color: var(--ink);
         font-family: Inter, Arial, sans-serif;
@@ -50,7 +51,7 @@
       .eyebrow {
         position: absolute;
         top: clamp(-8px, -.5vw, -2px);
-        right: 30%;
+        right: 35%;
         color: var(--muted);
         font-size: clamp(.9rem, 1.7vw, 2rem);
         letter-spacing: -.045em;
@@ -104,7 +105,8 @@
         letter-spacing: -.085em;
         font-weight: 800;
       }
-      .about h2 a { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; }
+      .about h2 a,
+      .about h2 a:hover { color: #070707; text-decoration: none; font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; }
       .about a {
         color: var(--muted);
         font-size: clamp(1rem, 1.55vw, 1.7rem);
@@ -116,8 +118,8 @@
       @media (max-width: 700px) {
         :root { --gutter: 22px; }
         .hero { min-height: 180px; padding: 42px 22px 34px; justify-content: flex-start; }
-        h1 { font-size: clamp(3.3rem, 15vw, 6rem); letter-spacing: -.09em; }
-        .eyebrow { right: 22%; top: -6px; font-size: .92rem; }
+        h1 { font-size: clamp(2.2rem, 11vw, 6rem); letter-spacing: -.09em; }
+        .eyebrow { right: 30%; top: clamp(-7px, -1.2vw, -3px); font-size: clamp(.6rem, 3vw, 1.1rem); }
         .project, .about {
           min-height: 190px;
           grid-template-columns: 1fr .62fr;
@@ -139,7 +141,7 @@
       @media (max-width: 360px) {
         .hero { padding-left: 16px; padding-right: 16px; }
         .hero-inner { max-width: 100%; }
-        h1 { white-space: normal; font-size: clamp(2.7rem, 15vw, 4.5rem); }
+        h1 { white-space: nowrap; font-size: clamp(1.9rem, 10vw, 3rem); }
         .eyebrow { right: 0; }
       }
     </style>
