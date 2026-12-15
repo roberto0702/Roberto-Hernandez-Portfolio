@@ -226,29 +226,23 @@
     '.campaign-image, .follow-up-image'
   );
 
-  if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.18
-      }
-    );
+  function revealImages() {
+    scrollImages.forEach((image) => {
+      const imageTop = image.getBoundingClientRect().top;
 
-    scrollImages.forEach((image) => {
-      imageObserver.observe(image);
-    });
-  } else {
-    scrollImages.forEach((image) => {
-      image.classList.add('is-visible');
+      if (imageTop < window.innerHeight * 0.88) {
+        image.classList.add('is-visible');
+      }
     });
   }
+
+  window.addEventListener('scroll', revealImages, {
+    passive: true
+  });
+
+  window.addEventListener('resize', revealImages);
+
+  revealImages();
 </script>
 
 
@@ -268,7 +262,7 @@
         <p>As part of the 2026 Applied Arts Awards, Shokz challenged participants with developing an integrated marketing campaign designed to engage a modern audience. The challenge was to craft a cohesive strategy that highlights the brand’s distinctive advantage: open-ear listening that keeps people connected to their surroundings while staying true to the brand’s identity and tone of voice.</p>
       </section>
 
-      <img class="campaign-image" src="assets/Shokz InstaRevamp-03 copy.png" alt="Shokz campaign featuring a cyclist wearing open-ear headphones" />
+      <img class="follow-up-image" src="assets/Shokz InstaRevamp-03 copy.png" alt="Shokz campaign featuring a cyclist wearing open-ear headphones" />
 
       <p class="closing-copy">My goal is to incorporate the brand’s identity while highlighting what Shokz headphones excel in: a continuous reminder I wanted to create a campaign that appeals to everyday users who love listening to music while still staying connected to what’s around them.</p>
 
