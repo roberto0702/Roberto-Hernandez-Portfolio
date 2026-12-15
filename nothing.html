@@ -58,6 +58,18 @@
         height: auto;
         aspect-ratio: 389 / 259;
         object-fit: cover;
+        opacity: .72;
+        transform: scale(.94);
+        transition: opacity .7s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+        will-change: opacity, transform;
+      }
+      .campaign-image.is-visible,
+      .social-posts.is-visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .campaign-image + .campaign-image {
+        margin-top: 2rem;
       }
       .overview {
         display: grid;
@@ -90,6 +102,10 @@
         width: 100%;
         height: auto;
         margin: 1.8rem 0 1rem;
+        opacity: .72;
+        transform: scale(.94);
+        transition: opacity .7s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+        will-change: opacity, transform;
       }
       .closing-copy {
         margin-top: 1.25rem;
@@ -119,12 +135,13 @@
       .site-nav a,
       .site-nav a:hover { color: #f5f5f5; text-decoration: none; }
       @media (max-width: 600px) {
-        .case-study { width: 68%; padding-top: 30px; padding-bottom: 42px; }
+        .case-study { width: calc(100% - 32px); padding-top: 30px; padding-bottom: 42px; }
         .top-rule, .copy-rule { height: 2px; }
         .masthead { padding: 18px 2px 24px; gap: 12px; }
         .overview { gap: 1.2rem; padding-top: 13px; padding-bottom: 34px; }
         .overview p { font-size: clamp(.78rem, 2.4vw, .95rem); line-height: 1.35; }
         .supporting-copy { width: 78%; font-size: clamp(.78rem, 2.4vw, .95rem); line-height: 1.35; margin-top: 13px; margin-bottom: 16px; }
+        .campaign-image + .campaign-image { margin-top: 1.25rem; }
         .social-posts { margin: 19px 0 10px; }
         .closing-copy { width: 88%; padding: 0; margin-top: 13px; }
         .back { margin-top: 22px; }
@@ -140,68 +157,30 @@
         .closing-copy { width: 88%; padding: 0; }
       }
       @media (min-width: 1000px) {
-  .case-study {
-    width: min(78vw, 1400px);
-    max-width: none;
-    padding-top: 40px;
-    padding-bottom: 110px;
-  }
-
-  .masthead {
-    padding: 3rem .5rem 4.5rem;
-    gap: 4rem;
-  }
-
-  .brand {
-    font-size: clamp(3.5rem, 6vw, 7rem);
-  }
-
-  .meta {
-    font-size: clamp(1.2rem, 2vw, 2.3rem);
-  }
-
-  .overview {
-    gap: 4rem;
-    padding-top: 2.4rem;
-    padding-bottom: 4.5rem;
-  }
-
-  .overview h2 {
-    font-size: clamp(2rem, 3.5vw, 4rem);
-  }
-
-  .overview p,
-  .supporting-copy {
-    font-size: clamp(1rem, 1.2vw, 1.35rem);
-    line-height: 1.4;
-  }
-
-  .supporting-copy {
-    width: 82%;
-  }
-
-  .closing-copy {
-    width: 88%;
-  }
-
-  .social-posts {
-    margin-top: 3rem;
-    margin-bottom: 2rem;
-  }
-
-  .back,
-  .site-nav {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .case-study {
-    width: calc(100% - 32px);
-    padding-top: 30px;
-    padding-bottom: 42px;
-  }
-}
+        .case-study {
+          width: min(78vw, 1400px);
+          max-width: none;
+          padding-top: 40px;
+          padding-bottom: 110px;
+        }
+        .masthead { padding: 3rem .5rem 4.5rem; gap: 4rem; }
+        .brand { font-size: clamp(3.5rem, 6vw, 7rem); }
+        .meta { font-size: clamp(1.2rem, 2vw, 2.3rem); }
+        .overview {
+          gap: 4rem;
+          padding-top: 2.4rem;
+          padding-bottom: 4.5rem;
+        }
+        .overview h2 { font-size: clamp(2rem, 3.5vw, 4rem); }
+        .overview p, .supporting-copy {
+          font-size: clamp(1rem, 1.2vw, 1.35rem);
+          line-height: 1.4;
+        }
+        .supporting-copy { width: 82%; }
+        .closing-copy { width: 88%; }
+        .social-posts { margin-top: 3rem; margin-bottom: 2rem; }
+        .back, .site-nav { font-size: 1rem; }
+      }
     </style>
   </head>
   <body>
@@ -238,5 +217,21 @@
         <a href="nothing.html">Nothing®</a><a href="shokz.html">Shokz</a><a href="nike.html">Nike</a><a href="shade-rayz.html">Shade Rayz</a><a href="about.html">About</a>
       </nav>
     </main>
+
+    <script>
+      const scrollMedia = document.querySelectorAll('.campaign-image, .social-posts');
+
+      function revealMedia() {
+        scrollMedia.forEach((media) => {
+          if (media.getBoundingClientRect().top < window.innerHeight * 0.88) {
+            media.classList.add('is-visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', revealMedia, { passive: true });
+      window.addEventListener('resize', revealMedia);
+      revealMedia();
+    </script>
   </body>
 </html>
