@@ -74,6 +74,14 @@
         display: block;
         width: 100%;
         height: auto;
+        opacity: .72;
+        transform: scale(.94);
+        transition: opacity .7s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+        will-change: opacity, transform;
+      }
+      .campaign-image.is-visible {
+        opacity: 1;
+        transform: scale(1);
       }
       .campaign-image + .campaign-image { margin-top: 1.6rem; }
       .poster-grid {
@@ -127,6 +135,32 @@
         .intro { grid-template-columns: 1fr; gap: .8rem; }
         .intro-copy { font-size: .8rem; }
       }
+      @media (min-width: 1000px) {
+        .case-study {
+          width: min(78vw, 1400px);
+          max-width: none;
+          padding-top: 40px;
+          padding-bottom: 110px;
+        }
+        .masthead { padding: 3rem .5rem 4.5rem; gap: 4rem; }
+        .brand { font-size: clamp(3.5rem, 6vw, 7rem); }
+        .meta { font-size: clamp(1.2rem, 2vw, 2.3rem); }
+        .intro {
+          gap: 4rem;
+          padding: 0 .8rem 5rem;
+        }
+        .intro h2 { font-size: clamp(2rem, 3.5vw, 4rem); }
+        .intro-copy {
+          font-size: clamp(1rem, 1.2vw, 1.35rem);
+          line-height: 1.4;
+        }
+        .intro-copy p { margin-bottom: 1.5rem; }
+        .poster-grid { column-gap: 9.5%; row-gap: 3rem; margin-top: 3rem; }
+        .campaign-image + .campaign-image { margin-top: 3rem; }
+        .poster-grid .campaign-image + .campaign-image { margin-top: 0; }
+        .benefits { margin-top: 3rem; }
+        .back, .site-nav { font-size: 1rem; }
+      }
     </style>
   </head>
   <body>
@@ -160,9 +194,21 @@
         <a href="nothing.html">Nothing®</a><a href="shokz.html">Shokz</a><a href="nike.html">Nike</a><a href="shade-rayz.html">Shade Rayz</a><a href="about.html">About</a>
       </nav>
     </main>
-  </body>
-</html>
 
-    </main>
+    <script>
+      const scrollImages = document.querySelectorAll('.campaign-image');
+
+      function revealImages() {
+        scrollImages.forEach((image) => {
+          if (image.getBoundingClientRect().top < window.innerHeight * 0.88) {
+            image.classList.add('is-visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', revealImages, { passive: true });
+      window.addEventListener('resize', revealImages);
+      revealImages();
+    </script>
   </body>
 </html>
