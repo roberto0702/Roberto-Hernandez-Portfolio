@@ -202,9 +202,58 @@
     font-size: 1rem;
   }
 }
+
+.campaign-image,
+.follow-up-image {
+  opacity: .72;
+  transform: scale(.94);
+  transition:
+    opacity .7s ease,
+    transform .8s cubic-bezier(.2, .75, .25, 1);
+  will-change: opacity, transform;
+}
+
+.campaign-image.is-visible,
+.follow-up-image.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
     </style>
   </head>
   <body>
+<script>
+  const scrollImages = document.querySelectorAll(
+    '.campaign-image, .follow-up-image'
+  );
+
+  if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.18
+      }
+    );
+
+    scrollImages.forEach((image) => {
+      imageObserver.observe(image);
+    });
+  } else {
+    scrollImages.forEach((image) => {
+      image.classList.add('is-visible');
+    });
+  }
+</script>
+
+
+
+
     <main class="case-study">
       <div class="top-rule"></div>
       <header class="masthead">
