@@ -93,7 +93,10 @@
       }
       .project:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
       .project:active { transform: scale(.992); }
-      .project, .project h2, .project p { -webkit-tap-highlight-color: transparent; }
+      .project, .project h2, .project p {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
       .project h2 {
         margin: 0;
         font-size: clamp(3.4rem, 6.2vw, 7.4rem);
@@ -157,7 +160,14 @@
           transform: translateY(8px);
           font-size: .75rem;
         }
-        .project:active::after { opacity: 0; }
+        .project:active {
+          filter: brightness(1.08);
+          transform: scale(.98);
+        }
+        .project:active::after {
+          opacity: 1;
+          transform: translateY(0);
+        }
         .project h2, .about h2 { font-size: clamp(2.7rem, 13vw, 5rem); }
         .project p { font-size: clamp(1rem, 4.8vw, 1.45rem); }
         .about { min-height: 200px; }
