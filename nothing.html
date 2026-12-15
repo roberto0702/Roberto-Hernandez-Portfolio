@@ -139,6 +139,61 @@
         .overview p, .supporting-copy { font-size: .8rem; }
         .closing-copy { width: 88%; padding: 0; }
       }
+      @media (min-width: 1000px) {
+  .case-study {
+    width: min(78vw, 1400px);
+    max-width: none;
+    padding-top: 40px;
+    padding-bottom: 110px;
+  }
+
+  .masthead {
+    padding: 3rem .5rem 4.5rem;
+    gap: 4rem;
+  }
+
+  .brand {
+    font-size: clamp(3.5rem, 6vw, 7rem);
+  }
+
+  .meta {
+    font-size: clamp(1.2rem, 2vw, 2.3rem);
+  }
+
+  .overview {
+    gap: 4rem;
+    padding-top: 2.4rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .overview h2 {
+    font-size: clamp(2rem, 3.5vw, 4rem);
+  }
+
+  .overview p,
+  .supporting-copy {
+    font-size: clamp(1rem, 1.2vw, 1.35rem);
+    line-height: 1.4;
+  }
+
+  .supporting-copy {
+    width: 82%;
+  }
+
+  .closing-copy {
+    width: 88%;
+  }
+
+  .social-posts {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .back,
+  .site-nav {
+    font-size: 1rem;
+  }
+}
     </style>
   </head>
   <body>
