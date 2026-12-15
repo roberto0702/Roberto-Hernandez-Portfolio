@@ -58,6 +58,14 @@
         margin: 0 auto;
         aspect-ratio: 236 / 237;
         object-fit: cover;
+        opacity: .72;
+        transform: scale(.94);
+        transition: opacity .7s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+        will-change: opacity, transform;
+      }
+      .campaign-image.is-visible {
+        opacity: 1;
+        transform: scale(1);
       }
       .overview {
         display: grid;
@@ -103,6 +111,16 @@
         width: 44%;
         margin-top: 2.1rem;
       }
+      .follow-up-image {
+        opacity: .72;
+        transform: scale(.94);
+        transition: opacity .7s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+        will-change: opacity, transform;
+      }
+      .follow-up-image.is-visible {
+        opacity: 1;
+        transform: scale(1);
+      }
       .back {
         display: inline-block;
         margin-top: 2.2rem;
@@ -143,111 +161,36 @@
         .closing-copy, .follow-up-copy { width: 86%; }
       }
       @media (min-width: 1000px) {
-  .case-study {
-    width: min(72vw, 1200px);
-    max-width: none;
-    padding-top: 40px;
-    padding-bottom: 110px;
-  }
-
-  .masthead {
-    padding: 3rem .5rem 4.5rem;
-    gap: 4rem;
-  }
-
-  .brand {
-    font-size: clamp(3.5rem, 6vw, 7rem);
-  }
-
-  .meta {
-    font-size: clamp(1.2rem, 2vw, 2.3rem);
-  }
-
-  .campaign-image {
-    width: 94%;
-  }
-
-  .overview {
-    gap: 4rem;
-    padding-top: 2.4rem;
-    padding-bottom: 4.5rem;
-  }
-
-  .overview h2 {
-    font-size: clamp(2rem, 3.5vw, 4rem);
-  }
-
-  .overview p,
-  .closing-copy,
-  .follow-up-copy {
-    font-size: clamp(1rem, 1.2vw, 1.35rem);
-    line-height: 1.4;
-  }
-
-  .closing-copy,
-  .follow-up-copy {
-    width: 82%;
-  }
-
-  .follow-up-image {
-    width: 94%;
-  }
-
-  .follow-up-portrait {
-    width: 44%;
-  }
-
-  .back,
-  .site-nav {
-    font-size: 1rem;
-  }
-}
-
-.campaign-image,
-.follow-up-image {
-  opacity: .72;
-  transform: scale(.94);
-  transition:
-    opacity .7s ease,
-    transform .8s cubic-bezier(.2, .75, .25, 1);
-  will-change: opacity, transform;
-}
-
-.campaign-image.is-visible,
-.follow-up-image.is-visible {
-  opacity: 1;
-  transform: scale(1);
-}
+        .case-study {
+          width: min(72vw, 1200px);
+          max-width: none;
+          padding-top: 40px;
+          padding-bottom: 110px;
+        }
+        .masthead { padding: 3rem .5rem 4.5rem; gap: 4rem; }
+        .brand { font-size: clamp(3.5rem, 6vw, 7rem); }
+        .meta { font-size: clamp(1.2rem, 2vw, 2.3rem); }
+        .campaign-image { width: 94%; }
+        .overview {
+          gap: 4rem;
+          padding-top: 2.4rem;
+          padding-bottom: 4.5rem;
+        }
+        .overview h2 { font-size: clamp(2rem, 3.5vw, 4rem); }
+        .overview p,
+        .closing-copy,
+        .follow-up-copy {
+          font-size: clamp(1rem, 1.2vw, 1.35rem);
+          line-height: 1.4;
+        }
+        .closing-copy, .follow-up-copy { width: 82%; }
+        .follow-up-image { width: 94%; }
+        .follow-up-portrait { width: 44%; }
+        .back, .site-nav { font-size: 1rem; }
+      }
     </style>
   </head>
   <body>
-<script>
-  const scrollImages = document.querySelectorAll(
-    '.campaign-image, .follow-up-image'
-  );
-
-  function revealImages() {
-    scrollImages.forEach((image) => {
-      const imageTop = image.getBoundingClientRect().top;
-
-      if (imageTop < window.innerHeight * 0.88) {
-        image.classList.add('is-visible');
-      }
-    });
-  }
-
-  window.addEventListener('scroll', revealImages, {
-    passive: true
-  });
-
-  window.addEventListener('resize', revealImages);
-
-  revealImages();
-</script>
-
-
-
-
     <main class="case-study">
       <div class="top-rule"></div>
       <header class="masthead">
@@ -262,7 +205,7 @@
         <p>As part of the 2026 Applied Arts Awards, Shokz challenged participants with developing an integrated marketing campaign designed to engage a modern audience. The challenge was to craft a cohesive strategy that highlights the brand’s distinctive advantage: open-ear listening that keeps people connected to their surroundings while staying true to the brand’s identity and tone of voice.</p>
       </section>
 
-      <img class="follow-up-image" src="assets/Shokz InstaRevamp-03 copy.png" alt="Shokz campaign featuring a cyclist wearing open-ear headphones" />
+      <img class="campaign-image" src="assets/Shokz InstaRevamp-03 copy.png" alt="Shokz campaign featuring a cyclist wearing open-ear headphones" />
 
       <p class="closing-copy">My goal is to incorporate the brand’s identity while highlighting what Shokz headphones excel in: a continuous reminder I wanted to create a campaign that appeals to everyday users who love listening to music while still staying connected to what’s around them.</p>
 
@@ -272,11 +215,27 @@
 
       <p class="follow-up-copy">My strategy was to position the brand’s distinct advantage and create a campaign that feels authentic to the people who use it. Whether you’re a music enthusiast, athlete, or everyday listener, the campaign highlights how Shokz lets you stay connected to your surroundings without missing the moment. The campaign highlights a more natural listening experience while still allowing users to stay aware, comfortable, and aware throughout their day.</p>
 
-
       <a class="back" href="index.html">← Back to selected work</a>
       <nav class="site-nav" aria-label="Portfolio pages">
         <a href="nothing.html">Nothing®</a><a href="shokz.html">Shokz</a><a href="nike.html">Nike</a><a href="shade-rayz.html">Shade Rayz</a><a href="about.html">About</a>
       </nav>
     </main>
+
+    <script>
+      const scrollImages = document.querySelectorAll('.campaign-image, .follow-up-image');
+
+      function revealImages() {
+        scrollImages.forEach((image) => {
+          const imageTop = image.getBoundingClientRect().top;
+          if (imageTop < window.innerHeight * 0.88) {
+            image.classList.add('is-visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', revealImages, { passive: true });
+      window.addEventListener('resize', revealImages);
+      revealImages();
+    </script>
   </body>
 </html>
